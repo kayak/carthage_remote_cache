@@ -20,7 +20,7 @@ class CarthageDependency
 
   def initialize(args)
     raise AppError.new, "Expected Symbol for origin '#{args[:origin]}'" unless args[:origin].kind_of? Symbol
-    raise AppError.new, "Unrecognized origin '#{args[:oriign]}'" unless [:github, :git, :binary].include?(args[:origin])
+    raise AppError.new, "Unrecognized origin '#{args[:origin]}'" unless [:github, :git, :binary].include?(args[:origin])
 
     @origin = args[:origin]
     @source = args[:source]

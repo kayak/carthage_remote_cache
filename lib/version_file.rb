@@ -40,7 +40,7 @@ class VersionFile
     framework_names_by_platform.values.flatten.uniq.sort
   end
 
-  # Total number of frameworks accross all platforms.
+  # Total number of frameworks across all platforms.
   def number_of_frameworks
     framework_names_by_platform.values.flatten.count
   end
@@ -77,7 +77,7 @@ class VersionFile
     @frameworks_by_platform = PLATFORMS.to_h { |platform| [platform, parse_platform(platform)] }
   end
 
-  # Reads json from `@path` and cleans up entries, tha are not defined in `@platforms`.
+  # Reads json from `@path` and cleans up entries, that are not defined in `@platforms`.
   def read_json
     file = File.read(@path)
     json = JSON.parse(file)
