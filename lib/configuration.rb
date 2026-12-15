@@ -46,7 +46,7 @@ class Configuration
     if @swift_version.nil?
       swift_raw_version = @shell.swift_version
       @swift_version = swift_raw_version[/Apple Swift version (.*) \(/, 1]
-      raise AppError.new, "Could not parse swift version from '#{raw_swift_version}'" if @swift_version.nil?
+      raise AppError.new, "Could not parse swift version from '#{swift_raw_version}'" if @swift_version.nil?
     end
     @swift_version
   end
@@ -70,7 +70,7 @@ class Configuration
   private
 
   def initialize_cartfile_resolved
-    raise AppError.new, "Misssing #{CARTFILE_RESOLVED}" unless File.exist?(CARTFILE_RESOLVED)
+    raise AppError.new, "Missing #{CARTFILE_RESOLVED}" unless File.exist?(CARTFILE_RESOLVED)
     @carthage_resolved_dependencies = File.readlines(CARTFILE_RESOLVED)
       .map { |line| CarthageDependency.parse_cartfile_resolved_line(line) }
       .compact
